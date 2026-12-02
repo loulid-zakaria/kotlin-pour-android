@@ -1,0 +1,203 @@
+<!-- ================= TP 1 ================= -->
+<section class="part" id="tp1">
+<header class="tphead">
+  <p class="eyebrow">TP 1</p>
+  <h2>Carte de visite</h2>
+  <p class="goal">Créez votre premier projet Android avec XML, comprenez le code généré, puis construisez une carte de visite : une image, un nom, un métier, un âge calculé et des coordonnées.</p>
+  <div class="obj">
+    <div><p class="objlabel">Android</p><ul class="chips a"><li>Projet Views (XML)</li><li>Layout XML</li><li>findViewById</li><li>LinearLayout</li><li>TextView et ImageView</li><li>Ressources</li></ul></div>
+    <div><p class="objlabel">Kotlin</p><ul class="chips k"><li>val et var</li><li>Types et modèles de chaîne</li><li>Les fonctions</li></ul></div>
+  </div>
+</header>
+<div class="apercu"><p class="boxlabel">L'application à réaliser</p><figure class="screen solo"><div class="ph"><div class="ph-bar"><span>10:00</span><i></i></div><div class="ph-body center"><div class="ph-img"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="#3DDC84" stroke-width="1.6"/><circle cx="9" cy="9.5" r="1.8" fill="#3DDC84"/><path d="M4.5 18l5-5.5 3.5 3.5 2.5-2.5 4 4.5" fill="none" stroke="#3DDC84" stroke-width="1.6" stroke-linejoin="round"/></svg></div><p class="ph-t" style="font-size:21px;font-weight:700;margin-top:8px;">Salma Alami</p><p class="ph-t" style="font-size:12.5px;color:#1E8E5A;">Développeuse Android</p><div style="height:18px;flex:none"></div><p class="ph-t" style="font-size:11.5px;">Âge : 23 ans</p><div class="ph-row" style=""><p class="ph-t" style="font-size:11px;font-weight:700;">E-mail : </p><p class="ph-t" style="font-size:11px;">salma.alami@exemple.ma</p></div><div class="ph-row" style=""><p class="ph-t" style="font-size:11.5px;font-weight:700;">Téléphone : </p><p class="ph-t" style="font-size:11.5px;">06 12 34 56 78</p></div></div><div class="ph-nav"></div></div></figure></div>
+<h3 class="sec" id="tp1-android"><span>1</span>Notions Android</h3>
+<div class="concept">
+  <h4><span class="cn">1</span>Structure d'un projet XML</h4>
+  <p class="idea">Contrairement à Compose, l'interface est séparée dans des fichiers <b>XML</b> (dans <code>res/layout/</code>). Le code Kotlin sert à donner vie à cette interface.</p>
+  <div class="work"><figure class="code"><figcaption><span>Syntaxe</span></figcaption><pre><code>app/
+├── manifests/
+│   └── AndroidManifest.xml       ← l'appli et ses activités
+├── kotlin+java/
+│   └── com.example.monappli/
+│       └── MainActivity.kt       ← le point d'entrée et la logique
+└── res/
+    ├── layout/
+    │   └── activity_main.xml     ← l'interface visuelle (XML)
+    ├── drawable/                 ← images
+    └── values/strings.xml        ← textes</code></pre></figure></div>
+  <table class="cases"><thead><tr><th scope="col">Cas</th><th scope="col">Signification</th></tr></thead><tbody><tr><td><code>AndroidManifest.xml</code></td><td>déclare l'appli et son activité de départ</td></tr><tr><td><code>MainActivity.kt</code></td><td>lie l'interface avec <code>setContentView()</code> et gère la logique</td></tr><tr><td><code>res/layout/activity_main.xml</code></td><td>l'interface (boutons, textes, images)</td></tr></tbody></table>
+</div>
+<div class="concept">
+  <h4><span class="cn">2</span>Les Layouts XML (LinearLayout)</h4>
+  <p class="idea">En XML, on utilise des conteneurs comme <code>LinearLayout</code> pour organiser les éléments. Soit en colonne (<code>vertical</code>), soit en ligne (<code>horizontal</code>).</p>
+  <div class="work"><figure class="code"><figcaption><span>Syntaxe</span></figcaption><pre><code><span class="y">&lt;LinearLayout</span>
+    <span class="y">android:layout_width</span>=<span class="s">"match_parent"</span>
+    <span class="y">android:layout_height</span>=<span class="s">"match_parent"</span>
+    <span class="y">android:orientation</span>=<span class="s">"vertical"</span>
+    <span class="y">android:gravity</span>=<span class="s">"center"</span><span class="y">&gt;</span>
+<span class="y">&lt;/LinearLayout&gt;</span></code></pre></figure></div>
+</div>
+<div class="concept">
+  <h4><span class="cn">3</span>Lier le XML au Kotlin (findViewById)</h4>
+  <p class="idea">Dans l'activité, on utilise <code>setContentView()</code> pour afficher le XML. Ensuite, on utilise <code>findViewById</code> pour récupérer un élément du XML.</p>
+  <div class="work"><figure class="code"><figcaption><span>Syntaxe</span></figcaption><pre><code><span class="c">// Dans onCreate</span>
+setContentView(R.layout.activity_main)
+<span class="k">val</span> monTexte = findViewById&lt;<span class="y">TextView</span>&gt;(R.id.mon_texte)
+monTexte.text = <span class="s">"Nouveau texte"</span></code></pre></figure></div>
+</div>
+<h3 class="sec" id="tp1-etapes"><span>2</span>Construction pas à pas</h3>
+<article class="ex step" id="tp1-e1">
+  <div class="exhead"><span class="exnum" aria-hidden="true">01</span><div class="extitle"><h3>Créer le projet</h3></div></div>
+  <div class="enonce consigne"><p class="intro">Commencez par un nouveau projet XML.</p><ol class="steps todo"><li><span class="sl">a)</span><span>Ouvrez Android Studio > <b>File > New > New Project</b>.</span></li><li><span class="sl">b)</span><span>Choisissez le modèle <b>Empty Views Activity</b>, puis cliquez sur <b>Next</b>.</span></li><li><span class="sl">c)</span><span>Name : <code>Carte de visite</code>, Package : <code>com.example.cartedevisite</code>, Language : <b>Kotlin</b>, Minimum SDK : <b>API 24</b>.</span></li><li><span class="sl">d)</span><span>Cliquez sur <b>Finish</b>.</span></li></ol></div>
+</article>
+<article class="ex step" id="tp1-e2">
+  <div class="exhead"><span class="exnum" aria-hidden="true">02</span><div class="extitle"><h3>Écrire l'interface XML</h3></div></div>
+  <div class="enonce consigne"><p class="intro">Remplaçons le "Hello World" par notre carte de visite.</p><ol class="steps todo"><li><span class="sl">a)</span><span>Ouvrez <code>res/layout/activity_main.xml</code>.</span></li><li><span class="sl">b)</span><span>Remplacez tout le code par un <code>LinearLayout</code> vertical centré.</span></li></ol>
+  <figure class="code"><figcaption><span>activity_main.xml</span></figcaption><pre><code><span class="k">&lt;?xml version="1.0" encoding="utf-8"?&gt;</span>
+<span class="y">&lt;LinearLayout</span> <span class="y">xmlns:android</span>=<span class="s">"http://schemas.android.com/apk/res/android"</span>
+    <span class="y">android:layout_width</span>=<span class="s">"match_parent"</span>
+    <span class="y">android:layout_height</span>=<span class="s">"match_parent"</span>
+    <span class="y">android:orientation</span>=<span class="s">"vertical"</span>
+    <span class="y">android:gravity</span>=<span class="s">"center"</span>
+    <span class="y">android:padding</span>=<span class="s">"24dp"</span><span class="y">&gt;</span>
+
+    <span class="y">&lt;TextView</span>
+        <span class="y">android:id</span>=<span class="s">"@+id/tvNom"</span>
+        <span class="y">android:layout_width</span>=<span class="s">"wrap_content"</span>
+        <span class="y">android:layout_height</span>=<span class="s">"wrap_content"</span>
+        <span class="y">android:text</span>=<span class="s">"Salma Alami"</span>
+        <span class="y">android:textSize</span>=<span class="s">"32sp"</span>
+        <span class="y">android:textStyle</span>=<span class="s">"bold"</span> <span class="y">/&gt;</span>
+
+    <span class="y">&lt;TextView</span>
+        <span class="y">android:id</span>=<span class="s">"@+id/tvMetier"</span>
+        <span class="y">android:layout_width</span>=<span class="s">"wrap_content"</span>
+        <span class="y">android:layout_height</span>=<span class="s">"wrap_content"</span>
+        <span class="y">android:text</span>=<span class="s">"Développeuse Android"</span>
+        <span class="y">android:textSize</span>=<span class="s">"18sp"</span>
+        <span class="y">android:textColor</span>=<span class="s">"#1E8E5A"</span> <span class="y">/&gt;</span>
+
+<span class="y">&lt;/LinearLayout&gt;</span></code></pre></figure></div>
+</article>
+</section>
+
+<!-- ================= TP 2 ================= -->
+<section class="part" id="tp2">
+<header class="tphead">
+  <p class="eyebrow">TP 2</p>
+  <h2>Lanceur de dé</h2>
+  <p class="goal">Un dé qui se lance au clic. Vous découvrez comment gérer les clics et mettre à jour l'interface depuis le code Kotlin.</p>
+  <div class="obj">
+    <div><p class="objlabel">Android</p><ul class="chips a"><li>Button et setOnClickListener</li><li>Mise à jour des vues (text)</li><li>Génération aléatoire</li></ul></div>
+    <div><p class="objlabel">Kotlin</p><ul class="chips k"><li>if et when</li><li>Random</li></ul></div>
+  </div>
+</header>
+<h3 class="sec" id="tp2-android"><span>1</span>Notions Android</h3>
+<div class="concept">
+  <h4><span class="cn">1</span>Bouton et Événement Clic</h4>
+  <p class="idea">En XML, on crée un <code>Button</code> avec un ID. En Kotlin, on utilise <code>setOnClickListener</code> pour exécuter du code quand on clique dessus.</p>
+  <div class="work"><figure class="code"><figcaption><span>Syntaxe</span></figcaption><pre><code><span class="c">// XML</span>
+<span class="y">&lt;Button</span> <span class="y">android:id</span>=<span class="s">"@+id/btnLancer"</span> ... <span class="y">/&gt;</span>
+
+<span class="c">// Kotlin</span>
+<span class="k">val</span> btn = findViewById&lt;<span class="y">Button</span>&gt;(R.id.btnLancer)
+btn.setOnClickListener {
+    <span class="c">// Code exécuté au clic</span>
+}</code></pre></figure></div>
+</div>
+<h3 class="sec" id="tp2-etapes"><span>2</span>Construction pas à pas</h3>
+<article class="ex step" id="tp2-e1">
+  <div class="exhead"><span class="exnum" aria-hidden="true">01</span><div class="extitle"><h3>Interface du dé</h3></div></div>
+  <div class="enonce consigne"><p class="intro">Créez un TextView pour afficher le score, un Button pour lancer, et un TextView pour le nombre de lancers.</p></div>
+  <figure class="code"><figcaption><span>activity_main.xml</span></figcaption><pre><code><span class="y">&lt;LinearLayout</span> <span class="y">...</span> <span class="y">android:gravity</span>=<span class="s">"center"</span><span class="y">&gt;</span>
+    <span class="y">&lt;TextView</span>
+        <span class="y">android:id</span>=<span class="s">"@+id/tvResultat"</span>
+        <span class="y">android:text</span>=<span class="s">"Appuyez sur Lancer"</span>
+        <span class="y">android:textSize</span>=<span class="s">"24sp"</span> <span class="y">/&gt;</span>
+
+    <span class="y">&lt;Button</span>
+        <span class="y">android:id</span>=<span class="s">"@+id/btnLancer"</span>
+        <span class="y">android:text</span>=<span class="s">"Lancer"</span>
+        <span class="y">android:layout_marginTop</span>=<span class="s">"16dp"</span> <span class="y">/&gt;</span>
+<span class="y">&lt;/LinearLayout&gt;</span></code></pre></figure>
+</article>
+<article class="ex step" id="tp2-e2">
+  <div class="exhead"><span class="exnum" aria-hidden="true">02</span><div class="extitle"><h3>Logique Kotlin</h3></div></div>
+  <div class="enonce consigne"><p class="intro">Générez un nombre aléatoire entre 1 et 6 et affichez-le.</p></div>
+  <figure class="code"><figcaption><span>MainActivity.kt</span></figcaption><pre><code><span class="k">class</span> <span class="y">MainActivity</span> : AppCompatActivity() {
+    <span class="k">override fun</span> onCreate(savedInstanceState: Bundle?) {
+        <span class="k">super</span>.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        <span class="k">val</span> tvResultat = findViewById&lt;<span class="y">TextView</span>&gt;(R.id.tvResultat)
+        <span class="k">val</span> btnLancer = findViewById&lt;<span class="y">Button</span>&gt;(R.id.btnLancer)
+
+        btnLancer.setOnClickListener {
+            <span class="k">val</span> resultat = (<span class="nu">1</span>..<span class="nu">6</span>).random()
+            tvResultat.text = <span class="s">"Vous avez obtenu $resultat"</span>
+        }
+    }
+}</code></pre></figure>
+</article>
+</section>
+
+<!-- ================= TP 5 ================= -->
+<section class="part" id="tp5">
+<header class="tphead">
+  <p class="eyebrow">TP 5</p>
+  <h2>Liste de contacts</h2>
+  <p class="goal">Afficher une liste déroulante d'éléments. Le passage à XML vous fait découvrir le composant <code>RecyclerView</code>, indispensable pour toutes les listes en Android.</p>
+  <div class="obj">
+    <div><p class="objlabel">Android</p><ul class="chips a"><li>RecyclerView</li><li>Adapter</li><li>ViewHolder</li><li>CardView</li></ul></div>
+    <div><p class="objlabel">Kotlin</p><ul class="chips k"><li>data class</li><li>Listes</li><li>Lambdas</li></ul></div>
+  </div>
+</header>
+<h3 class="sec" id="tp5-android"><span>1</span>Notions Android</h3>
+<div class="concept">
+  <h4><span class="cn">1</span>RecyclerView vs LazyColumn</h4>
+  <p class="idea">En Compose, on utilise <code>LazyColumn</code>. En XML, on utilise <code>RecyclerView</code>. C'est un composant plus complexe qui nécessite trois éléments : le RecyclerView (dans l'Activity), un fichier XML pour chaque ligne (item), et un <b>Adapter</b> en Kotlin pour faire le lien.</p>
+  <div class="work"><figure class="code"><figcaption><span>Syntaxe</span></figcaption><pre><code><span class="c">// Dans activity_main.xml</span>
+<span class="y">&lt;androidx.recyclerview.widget.RecyclerView</span>
+    <span class="y">android:id</span>=<span class="s">"@+id/recyclerView"</span>
+    <span class="y">android:layout_width</span>=<span class="s">"match_parent"</span>
+    <span class="y">android:layout_height</span>=<span class="s">"match_parent"</span> <span class="y">/&gt;</span></code></pre></figure></div>
+</div>
+<h3 class="sec" id="tp5-etapes"><span>2</span>Construction pas à pas</h3>
+<article class="ex step" id="tp5-e1">
+  <div class="exhead"><span class="exnum" aria-hidden="true">01</span><div class="extitle"><h3>Le fichier d'une ligne (Item)</h3></div></div>
+  <div class="enonce consigne"><p class="intro">Créez un nouveau fichier XML dans <code>res/layout/</code> nommé <code>item_contact.xml</code>. Ce sera le design de chaque contact.</p></div>
+  <figure class="code"><figcaption><span>item_contact.xml</span></figcaption><pre><code><span class="y">&lt;LinearLayout</span> <span class="y">...</span> <span class="y">android:padding</span>=<span class="s">"16dp"</span><span class="y">&gt;</span>
+    <span class="y">&lt;TextView</span>
+        <span class="y">android:id</span>=<span class="s">"@+id/tvNomContact"</span>
+        <span class="y">android:textSize</span>=<span class="s">"18sp"</span>
+        <span class="y">android:textStyle</span>=<span class="s">"bold"</span> <span class="y">/&gt;</span>
+    <span class="y">&lt;TextView</span>
+        <span class="y">android:id</span>=<span class="s">"@+id/tvTelContact"</span>
+        <span class="y">android:textSize</span>=<span class="s">"14sp"</span> <span class="y">/&gt;</span>
+<span class="y">&lt;/LinearLayout&gt;</span></code></pre></figure>
+</article>
+<article class="ex step" id="tp5-e2">
+  <div class="exhead"><span class="exnum" aria-hidden="true">02</span><div class="extitle"><h3>L'Adapter (Kotlin)</h3></div></div>
+  <div class="enonce consigne"><p class="intro">Créez une nouvelle classe Kotlin <code>ContactAdapter</code>. C'est elle qui va transformer votre liste de données en lignes visuelles.</p></div>
+  <figure class="code"><figcaption><span>ContactAdapter.kt</span></figcaption><pre><code><span class="k">class</span> <span class="y">ContactAdapter</span>(<span class="k">private val</span> contacts: List&lt;Contact&gt;) : RecyclerView.Adapter&lt;ContactAdapter.ViewHolder&gt;() {
+
+    <span class="k">class</span> <span class="y">ViewHolder</span>(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        <span class="k">val</span> tvNom: TextView = itemView.findViewById(R.id.tvNomContact)
+        <span class="k">val</span> tvTel: TextView = itemView.findViewById(R.id.tvTelContact)
+    }
+
+    <span class="k">override fun</span> onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        <span class="k">val</span> view = LayoutInflater.from(parent.context).inflate(R.layout.item_contact, parent, <span class="k">false</span>)
+        <span class="k">return</span> ViewHolder(view)
+    }
+
+    <span class="k">override fun</span> onBindViewHolder(holder: ViewHolder, position: Int) {
+        <span class="k">val</span> contact = contacts[position]
+        holder.tvNom.text = contact.nom
+        holder.tvTel.text = contact.telephone
+    }
+
+    <span class="k">override fun</span> getItemCount() = contacts.size
+}</code></pre></figure>
+</article>
+</section>
